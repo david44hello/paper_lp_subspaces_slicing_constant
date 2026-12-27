@@ -1,0 +1,801 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Real Lp-Subspace Unit Balls Through Exponent Four Uniformly Beat the Cube's Isotropic Constant from Dimension Three},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sph}{\mathbb S^{n-1}}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\dist}{dist}
+
+\title[Real $L_p$-Subspace Balls Beat the Cube's Isotropic Constant]{Real $L_p$-Subspace Unit Balls Through Exponent Four Uniformly Beat the Cube's Isotropic Constant from Dimension Three}
+\author{Dave Goel}
+\subjclass[2020]{Primary 52A40; Secondary 52A20, 46B20, 60E15}
+\keywords{isotropic constant, slicing conjecture, subspaces of Lp, zonoid polars, log-concave entropy, spherical harmonics}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25686558}{December 27, 2026, 12:50 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/KLMFX.BSDQZ}{mathpreprints.org/KLMFX.BSDQZ}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+For every real $n$-dimensional subspace of $L_p$ with $1\le p\le 4$ and $n\ge 3$, we show that the isotropic constant of its unit ball is strictly below $e^{-10^{-6}}/\sqrt{12}$. This gives a uniform strict improvement on the cube constant, in particular for the polars of all full-dimensional origin-symmetric zonoids and all central sections of crosspolytopes in these dimensions. The theorem also allows mixtures of different exponents in $[1,4]$ and two explicit classes of convex functions. The proof compares one-dimensional moments and uses spherical averages of the gauge; in dimensions three through six it further bounds the variance of central section volumes by using isotropy to control the degree-two spherical harmonics. The proof in low dimensions is computer-assisted: finitely many inequalities in exact rational arithmetic---including interval-subdivision checks in dimensions three through ten and direct rational verifications through dimension fourteen---are specified in full in Section~5. For the corresponding exponential densities in every dimension $n\ge 1$, we prove by comparison with a scaled Gaussian that the whitened differential entropy per coordinate is at least $\frac{1}{2}\log(2\pi e)-\frac{1}{4}\log(5/3)>1.2912$, strictly exceeding the cube constant $\frac{1}{2}\log 12$.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/KLMFX.BSDQZ}{mathpreprints.org/KLMFX.BSDQZ} and \href{https://github.com/david44hello/paper_lp_subspaces_slicing_constant/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-27, 12:50 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25686558}{doi:10.5281/zenodo.25686558} (latest \href{https://doi.org/10.5281/zenodo.25686557}{25686557}) \textperiodcentered{} \href{https://github.com/david44hello/paper_lp_subspaces_slicing_constant/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_lp_subspaces_slicing_constant/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+
+\begin{itemize}
+\item We prove the symmetric strong slicing inequality with a uniform
+strict margin for unit balls of all real $n$-dimensional subspaces of $L_p$ for $1\le p\le 4$,
+in dimensions $n\ge 3$. In these dimensions, this includes the polars of all full-dimensional origin-symmetric zonoids and all central sections of
+crosspolytopes of arbitrary codimension.
+\item We allow the exponent in $[1,4]$ to vary with the direction in the integral
+defining the body, as well as two explicit classes of convex functions. For densities with these integrals as potentials
+we obtain an explicit lower bound on differential entropy at fixed covariance in every dimension $n\ge 1$.
+\end{itemize}
+
+For a convex body $K\subset\R^n$ with $n$-dimensional Lebesgue volume $|K|$, write $U_K$ for its uniform probability law and $\Cov U_K$ for its covariance matrix, and define its isotropic constant by
+\[
+ L_K=\frac{(\det\Cov U_K)^{1/(2n)}}{|K|^{1/n}}.
+\]
+The conjecture that $L_K\le 1/\sqrt{12}$ for every origin-symmetric convex body $K=-K$ is stated
+in \cite[Conjecture 1]{FMS}. The cube attains the proposed constant.
+The corresponding question for differential entropy concerns even log-concave
+laws \cite[Conjecture 4(ii)]{FMS}, where the cube corresponds to $\tfrac{1}{2}\log 12 \approx 1.2425$ per coordinate. Both general conjectures remain open and are not settled here.
+
+Let $\rho$ be a finite positive measure on pairs $(u,\phi)$, with $u$
+a unit vector in $\R^n$ and $\phi$ a continuous nonnegative function on
+$[0,\infty)$ with $\phi(0)=0$ and $\phi(1)=1$. Use the Borel structure
+of local uniform convergence and assume that the support of the
+direction marginal spans $\R^n$. We require each function $\phi$ to satisfy
+one of the following conditions:
+\begin{enumerate}
+\item[(i)] $\phi(\sqrt t)$ is concave for $t\ge 0$, and
+$\phi(t)/t=w(-t^{-3/4})$ for $t>0$ with $w$ convex and nondecreasing
+on $(-\infty,0)$.
+\item[(ii)] $\phi(\sqrt t)$ is convex and $\phi(t^{1/4})$ is concave
+for $t\ge 0$.
+\end{enumerate}
+All powers $t^p$ for $1\le p\le 2$ satisfy (i), and those for
+$2\le p\le 4$ satisfy (ii). Other examples are $t^2$ up to one
+continued by $t(1+\log t)$ for (i), and $2t^4/(1+t^2)$ for (ii).
+For the first example the function $\phi(e^s)e^{-s}$ joins $e^s$
+to $1+s$ at zero and is convex and nondecreasing. Composing with
+$-\tfrac{4}{3}\log(-x)$ gives the required $w$. The other conditions
+follow by differentiation.
+
+Put
+\begin{equation}\label{eq:pot}
+ V(z)=\int \phi(|u\cdot z|)\,d\rho(u,\phi),\qquad K=\{z\in\R^n:V(z)\le 1\}.
+\end{equation}
+Each $\phi$ is convex and nondecreasing. For (i) this follows from
+convexity of the perspective $(t,y)\mapsto t\,w(y/t)$, nondecreasing
+in $y$, evaluated at $y=-t^{1/4}$. For (ii) compose $\phi(\sqrt t)$
+with the square. In both cases $\phi(t)/t$ is nondecreasing for
+$t>0$, and $\phi(t)\le\max(t,t^4)$ by the concavity conditions
+above one. Also $\phi(t)>0$ for $t>0$, by the same concavity
+conditions below one. Thus $V$ is convex, continuous and positive
+away from zero, with at least linear growth outside a ball, so $K$ is an origin-symmetric convex body. The
+class is invariant under invertible linear changes: normalize each
+transformed direction, replace $\phi(t)$ by $\phi(rt)/\phi(r)$
+for the new length $r$, and multiply the measure by $\phi(r)$.
+The conditions persist and $r$ ranges over a compact positive interval.
+
+\begin{theorem}\label{th:body}
+For every convex body $K\subset\R^n$ defined by \eqref{eq:pot} in dimension $n\ge 3$ with $\rho$ as above, one has
+\[
+ L_K<e^{-10^{-6}}/\sqrt{12}.
+\]
+\end{theorem}
+
+For $\phi(t)=t^p$ with $1\le p\le 4$, the representation in \eqref{eq:pot} includes
+the unit ball of every real $n$-dimensional subspace of $L_p$.
+Indeed, choose a basis of functions, form the vector of their values,
+and push the underlying measure weighted by the $p$-th power of its
+length onto the direction of that vector, omitting zeros.
+At $p=1$ this also includes all $n$-dimensional central sections of crosspolytopes (as unit balls of subspaces of $\ell_1^N\subset L_1$) and the polar of every full-dimensional
+zonoid centered at the origin. For a sum of centered segments its
+support function is a sum of absolute linear forms. For Hausdorff
+limits the support functions converge uniformly on the sphere.
+Their spherical averages bound the masses of the representing measures,
+so a weak limit gives the representation. In dimension one every symmetric interval attains $1/\sqrt{12}$, and in dimension two the diamond
+is already a parallelogram attaining $1/\sqrt{12}$, which explains the dimension restriction $n\ge 3$
+on the strict bound.
+
+By the growth bounds on $V$ above, $\int_{\R^n} e^{-V}<\infty$ and the probability density proportional to $e^{-V}$ has finite differential entropy and positive-definite covariance. For a random vector $Z$ in $\R^n$ with probability density $f$, its differential entropy (with natural logarithms) is $h(Z)=-\int_{\R^n} f(z)\log f(z)\,dz$, and $\Cov Z$ denotes its covariance matrix.
+\begin{theorem}\label{th:law}
+Let $Z$ have probability density proportional to $e^{-V}$ for $V$ in
+\eqref{eq:pot} with $\rho$ as above and $n\ge 1$. Then
+\[
+ \frac{h(Z)-\tfrac{1}{2}\log\det\Cov Z}{n}
+ \ge \tfrac{1}{2}\log(2\pi e)-\tfrac{1}{4}\log(5/3)>1.2912 .
+\]
+\end{theorem}
+
+Using L\'evy's integral representation of $L_p$ norms, Milman \cite[Theorem~4.1, (4.1)--(4.3), and Corollary~4.5]{Milman}
+compares projected moments to bound isotropic constants of subspaces of $L_p$ up to absolute factors,
+extending earlier estimates of Ball and Junge; see also Koldobsky, Pajor, and Yaskin~\cite{KPY} for slicing estimates on subspaces of $L_p$. We use this moment comparison
+with explicit constants, proving the representation directly as above. In high dimensions ($n\ge 13$) we compare with
+a scaled Euclidean ball. In dimensions three through twelve we
+retain two negative moments of the gauge and average the densities
+of one-dimensional marginals. The latter step gives a test on
+general origin-symmetric convex bodies, proved in Sections~\ref{sec:small}
+and~\ref{sec:cert}. The proof in low dimensions is computer-assisted: finitely many inequalities in exact rational arithmetic---including interval-subdivision certificates in dimensions three through ten and direct rational checks through dimension fourteen---are specified in full in Section~\ref{sec:cert}.
+
+Earlier papers~\cite{Goel26C,Goel26E} treat the complementary case of central sections of the cube ($p=\infty$) under geometric restrictions on the section, namely sections nearly parallel to every edge~\cite{Goel26C} and arbitrary hyperplane slices~\cite{Goel26E}. Here every real $n$-dimensional subspace ($n\ge 3$) is allowed without restriction in the range $1\le p\le 4$ together with mixtures and nonpower potentials, and the proof is completely independent of those works.
+
+During the preparation and submission of this manuscript, we learned that J.~Chen~\cite{Chen} had also proved the sharp cube and entropy bounds in the overlapping case of coordinate power balls and their linear images. For exponents from one to four, we prove that the unit ball of every real $L_p$ subspace of dimension three or higher stays below the cube's constant by a fixed margin, far beyond the coordinate examples. For the coordinate balls themselves, Chen covers all exponents from one to infinity, whereas this paper stops at four. Our proof uses none of their results and follows a different route. Specifically, while Theorems~\ref{th:body} and~\ref{th:law} restrict the exponent to $1\le p\le 4$ (and potentials~\eqref{eq:pot}), they apply to arbitrary $n$-dimensional subspaces of $L_p$ and yield a uniform margin $e^{-10^{-6}}$ below $1/\sqrt{12}$ for $n\ge 3$ and a whitened entropy bound above $1.2912$ (exceeding $\tfrac{1}{2}\log 12$) for all $n\ge 1$; on the other hand, \cite{Chen} covers arbitrary norm exponents $p\ge 1$ and outer powers $r\ge 1$ for coordinate densities proportional to $\exp(-\|x\|_p^r)$ and disproves the peak-density conjecture~\cite[Conjecture~4(i)]{FMS}.
+
+
+\section{A scalar comparison}
+
+We call a law isotropic if it is centered and has identity covariance.
+For the proofs we separately whiten the uniform law of the body and
+the exponential law. Write $L$ for the absolute value of a unit
+projection of an even isotropic log-concave law. Let $I$ be uniform
+on $[0,\sqrt 3]$. We use two choices of nonnegative reference
+variables $Y,D$ of second moment one.
+\begin{itemize}
+\item For an isotropic uniform law on an origin-symmetric body in dimension
+$n\ge 3$, take $Y$ to be an absolute
+coordinate of a uniform point of $\sqrt{n+2}\,B_2^n$ (where $B_2^n$ is the Euclidean unit ball in $\R^n$), and $D$ with
+tail $(1-t/H)_+^n$, where $H=\sqrt{(n+1)(n+2)/2}$.
+\item For an even log-concave density, take $Y$ to be an absolute
+standard Gaussian and $D$ exponential of rate $\sqrt 2$.
+\end{itemize}
+Put $A=\E Y/\E D$, $B=(\E Y^4/\E I^4)^{1/4}$ and $q=1/4$.
+
+\begin{lemma}\label{lem:scalar}
+With $L,Y,D$ as above, suppose $0<d\le M$, $M\ge A$, $B^4\le Md^3$, and
+\begin{equation}\label{eq:q}
+ \frac{\E Y^q}{\E D^q}\ge A d^{q-1}.
+\end{equation}
+For the body also suppose $d>\sqrt{2/(n+1)}$.
+For every function $\phi$ in (i) or (ii),
+\[
+ d\,\E\phi(Y/d)\le M\,\E\phi(L).
+\]
+\end{lemma}
+
+\begin{proof}
+The density of the signed projection is even and log-concave by
+Pr\'ekopa's theorem. Consequently $L$ is a mixture of uniform intervals
+starting at zero, by integration over superlevel intervals. The squared
+lengths have mean three. For (ii) condition on the uniform fraction of
+the interval and apply Jensen to its squared length, obtaining
+$\E\phi(L)\ge\E\phi(I)$.
+
+Write $S(t)=\Pr(L\ge t)$. In the body case its $n$-th root is concave
+up to the support endpoint $H_v$ by Brunn--Minkowski on the positive
+caps. Its chord bound gives $S(t)\ge(1-t/H_v)_+^n$ and hence $H_v\le H$
+by second moments. Also $H_v\ge\sqrt 3$ by the interval mixture.
+The difference of $S$ from the tail of $D$ has signs first nonnegative
+and then nonpositive, by concavity of the root minus the line.
+For the density case the same signs follow from concavity of $\log S$,
+since $S$ is twice the one-sided tail. Both tails have integral one
+against $2t\,dt$. Thus (i) gives $\E\phi(L)\ge\E\phi(D)$ by weighting
+this integral by the nonincreasing derivative of $\phi(\sqrt z)$ at
+$z=t^2$. Here and below the tail formulas follow from absolute
+continuity on compact intervals, or by integration of the nonnegative
+derivatives starting at zero.
+
+For (ii) the difference
+$d\Pr(Y/d>t)-M\Pr(I>t)$ starts nonpositive and is convex on
+$[0,\sqrt 3]$ since the density of $Y$ decreases. It is nonnegative
+thereafter. Its integral against $4t^3\,dt$ is nonpositive by the
+fourth moment condition. Multiplying by the nonincreasing nonnegative
+derivative of $\phi(z^{1/4})$ at $z=t^4$ preserves this inequality,
+giving the required comparison.
+
+For (i), write $Y_*,D_*$ for the variables with laws weighted by
+$Y/\E Y$ and $D/\E D$. The ratio of densities of $Y_*/d$ and $D_*$
+is proportional, in the body case, to
+\[
+ \left(\frac{\sqrt{1-t^2/R^2}}{1-t/H}\right)^{n-1},
+ \qquad 0<t<R=\sqrt{n+2}/d<H.
+\]
+It vanishes on $(R,H)$ and its logarithmic derivative on $(0,R)$
+has the sign of $R^2-Ht$. In the other case the ratio is proportional
+to $\exp(-d^2t^2/2+\sqrt 2\,t)$. Thus the density difference has signs
+minus, plus, minus, allowing empty parts. These signs persist for
+$P=-(Y_*/d)^{q-1}$ and $J=-D_*^{q-1}$ by the increasing transformation.
+The survival difference for $P$ minus $J$ has signs first plus and then
+minus since the masses are equal. Writing out the size-biased expectations gives
+\[
+ \E P = -\E\bigl[(Y_*/d)^{q-1}\bigr] = -\frac{d^{1-q}\,\E Y^q}{\E Y},
+ \qquad
+ \E J = -\E\bigl[D_*^{q-1}\bigr] = -\frac{\E D^q}{\E D}.
+\]
+Since $A=\E Y/\E D$, condition \eqref{eq:q} is equivalent to $\E P\le\E J$.
+The integral of the survival difference from any real threshold
+to infinity is therefore nonpositive. This gives
+$\E w(P)\le\E w(J)$ for every increasing convex $w$ on the negative
+half-line with finite expectations. Indeed it holds for linear
+increasing functions and upper hinges, hence for maxima of finitely
+many supporting lines, and one passes to the limit by monotone
+approximation above a fixed supporting line. Applying this to $\phi(t)=t\,w(-t^{q-1})$ in (i)
+and undoing the size-biasing weights cancels the factors $\E Y$ and $\E D$:
+\[
+ d\,\E\phi(Y/d) = \E\bigl[Y\,w(-(Y/d)^{q-1})\bigr] = (\E Y)\,\E w(P)
+ \le (\E Y)\,\E w(J) = A\,(\E D)\,\E w(J) = A\,\E\phi(D).
+\]
+Since $A\le M$ and $\E\phi(D)\le\E\phi(L)$, this completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:law}]
+In the density case $A=2/\sqrt\pi$, $B=(5/3)^{1/4}>A$. Use $d=M=B$.
+By gamma duplication $\E Y^p/\E D^p=1/\Gamma(1+p/2)$ for $p\ge 0$.
+Its logarithm is concave and vanishes at zero, so the ratio at $q$
+is at least $A^q\ge A d^{q-1}$. For a standard Gaussian vector $G$
+we get $\E V(G/B)\le\E V(Z)$ by integrating the lemma in the
+whitened position. All terms are finite by the growth bounds above.
+Nonnegativity of relative entropy to the law of $Z$ gives
+$h(G/B)\le h(Z)$ by integration of the negative log density of $Z$.
+Substitute the Gaussian entropy.
+\end{proof}
+
+
+\section{The spherical comparison}\label{sec:sph}
+
+For the body theorem suppose $U_K$ is isotropic. Let $\sigma$ be the normalized surface
+probability measure on the unit sphere $\Sph$, write $\theta\in\Sph$ with first coordinate $\theta_1$, let $N(z)=\inf\{t>0:z\in tK\}$ be the Minkowski gauge of $K$, and put
+\[
+ a=\sqrt{\frac{2}{n+1}},\quad X(\theta)=\sqrt{n+2}\,N(\theta),\quad
+ Q=\E_\sigma X^{-n},\qquad d\nu=X^{-n}d\sigma/Q.
+\]
+Write $\kappa_n=\pi^{n/2}/\Gamma(1+n/2)$ for unit ball volume.
+The law of the direction of a uniform point of $K$ is $\nu$. Since
+the boundary radius is $\sqrt{n+2}/X$, volume and covariance give
+\begin{equation}\label{eq:iso}
+ Q=\frac{|K|}{(n+2)^{n/2}\kappa_n},\qquad
+ \E_\sigma X^{-n-2}\theta\theta^\top=\frac Qn I_n,\qquad
+ \E_\nu X^{-2}=1.
+\end{equation}
+Here $I_n$ denotes the identity matrix. The last equality follows
+by taking the trace. For later use put
+\[
+ \beta_n=\E_\sigma|\theta_1|=\frac{\Gamma(n/2)}{\sqrt\pi\,\Gamma((n+1)/2)},
+ \qquad
+ T=\frac{50001}{50000}\frac{(12/(n+2))^{n/2}}{\kappa_n}.
+\]
+For $Y$ and $D$ from the body case of Lemma~\ref{lem:scalar}, beta
+integration followed by gamma duplication gives, for $p\ge 0$,
+\begin{equation}\label{eq:ratio}
+ \frac{\E Y^p}{\E D^p}
+ =a^p\frac{\Gamma((n+1+p)/2)}
+ {\Gamma((n+1)/2)\Gamma(1+p/2)},\qquad
+ A=a n\beta_n,\quad B^4=\frac{5(n+2)}{3(n+4)}.
+\end{equation}
+Indeed the two absolute moments are
+$(n+2)^{p/2}\Gamma((p+1)/2)\Gamma(1+n/2)/
+(\sqrt\pi\,\Gamma(1+(n+p)/2))$
+and $H^p\Gamma(1+p)\Gamma(1+n)/\Gamma(1+n+p)$.
+
+\begin{proposition}\label{prop:upper}
+Let $K$ be as in \eqref{eq:pot} with $\rho$ as above and assume $U_K$ is isotropic.
+For $3\le n\le 12$, if $Q\le T$ then $\E_\sigma X\le A$.
+For $n\ge 13$ we have $Q\ge\max(A,B)^{-n}$ unconditionally.
+\end{proposition}
+\begin{proof}
+First observe that
+\begin{equation}\label{eq:quarter}
+ \frac{\E Y^q}{A^q\E D^q}\ge\frac{9/8}{(3/2)^{1/4}}>1.09^{3/16}.
+\end{equation}
+The left side is increasing in $n$. In fact, on writing $z=(n+1)/2$,
+its logarithmic derivative in $z$ is
+$\psi(z+q/2)-(1-q)\psi(z)-q\psi(z+1/2)\ge 0$
+by concavity of the digamma function, immediate from
+$\psi'(z)=\sum_{j\ge 0}(z+j)^{-2}$. Use $n=3$ and compare sixteenth
+powers to obtain \eqref{eq:quarter}.
+
+Fix $M>0$ and $b=(M/Q)^{1/(n+1)}$. For each $(u,\phi)$ put
+$l=\sqrt{n+2}\,|u\cdot\theta|/X$ and take $L$ to be the absolute
+$u$-coordinate on $K$. Polar integration gives the identity
+\begin{align*}
+ b\,\E\phi(Y/b)-M\,\E\phi(L)
+ &= M\,\E_\nu\int_1^{X/b} n r^{n-1}\phi(rl)\,dr\\
+ &\ge \frac n{n+1}\E_\nu\bigl[(QX^{n+1}-M)\phi(l)\bigr].
+\end{align*}
+For the identity integrate from zero to $X/b$ and from zero to one
+and subtract, using $Qb^{n+1}=M$. For the inequality, use that $\phi(t)/t$ is nondecreasing for $t>0$: when $X/b\ge 1$, the integration runs over $r\in[1,X/b]$ with $r\ge 1$ and $\phi(rl)\ge r\phi(l)$; when $X/b<1$, we have $\int_1^{X/b} = -\int_{X/b}^1$ and $r\le 1$ on $[X/b,1]$ gives $\phi(rl)\le r\phi(l)$, so reversing the interval orientation reverses the integrand inequality and yields the same lower bound $\int_1^{X/b} n r^n\phi(l)\,dr = \frac{n}{n+1}((X/b)^{n+1}-1)\phi(l)$. Multiplying by $M=Qb^{n+1}$ gives the displayed bound.
+If Lemma~\ref{lem:scalar} applies with $d\le b$, the left side is
+nonpositive since $b\,\phi(Y/b)$ decreases with $b$. Integration over the
+pairs in \eqref{eq:pot} now yields $\E_\sigma X\le M$, because
+$\int\phi(l)\,d\rho=1$ at every boundary point.
+
+For $3\le n\le 12$ we have
+\begin{equation}\label{eq:constants}
+ B\le A,\qquad T A^n<1.09,\qquad
+ T^3 B^{4(n+1)}<.94 A^{n+4}.
+\end{equation}
+Direct checks are detailed in Section~\ref{sec:cert}. Take $M=A$,
+$d=\min(A,(A/T)^{1/(n+1)})\le b$ if $Q\le T$. Then
+$d\ge A/1.09^{1/4}>a$ since $A\ge A_3=3/(2\sqrt 2)$,
+where $A_n$ denotes $A$ in dimension $n$. Also $B^4\le Ad^3$
+by \eqref{eq:constants}, and \eqref{eq:quarter} implies \eqref{eq:q}.
+This proves the first claim. For larger $n$ choose $M=d=\max(A,B)$.
+If $Q<M^{-n}$ then $b>M$ and the same argument applies by
+\eqref{eq:quarter}. This contradicts Jensen's inequality
+$Q\ge(\E_\sigma X)^{-n}$.
+\end{proof}
+
+\subsection*{High dimensions}
+
+Write $T_n=T$ and $P_n=1/(T_n C_n^n)$ for either sequence
+$C_n=A_n$ or $C_n=B_n$. At $n=13$ and $n=14$ we have $P_n>100/99$
+by Section~\ref{sec:cert}. For $n\ge 13$ the ratio $P_{n+2}/P_n$
+equals
+\[
+ \frac{\pi}{6 C_{n+2}^2}(1+2y)^{1/(2y)}(C_n/C_{n+2})^n,\qquad y=1/(n+2).
+\]
+The recurrence $\beta_{n+2}=n\beta_n/(n+1)$ gives
+$A_n/A_{n+2}=\sqrt{1-y^2}$, so $A$ increases on each parity
+to $2/\sqrt\pi$ by Stirling's formula. In particular the lower
+bound by $A_3$ above follows by checking $A_4>A_3$.
+The displayed ratio for $A$ is at least
+$\pi^2 e^{1-y-y/2}/24>1.01$ using
+$\log(1+2y)\ge 2y-2y^2$ and
+$\log(1-y^2)\ge -y^2/(1-y^2)$.
+For $B$ put $r=2/(n+4)$. Then $B_n/B_{n+2}=(1-r^2)^{1/4}$ and
+$B_{n+2}^{-2}=\sqrt{3/5}\sqrt{1+r}$. Since
+\[
+ \tfrac{1}{2}\log(1+r)+\tfrac{n}{4}\log(1-r^2)
+ \ge\frac r{2(1+r)}-\frac{nr^2}{4(1-r^2)}\ge 0,
+\]
+the ratio is at least $\frac{\pi}{6}\sqrt{3/5}\,e^{14/15}>1.01$.
+It follows by induction that $P_n>e^{10^{-6}n}$ in both cases.
+Together with Proposition~\ref{prop:upper} and \eqref{eq:iso} this
+proves Theorem~\ref{th:body} for $n\ge 13$.
+
+
+\section{What the mean of the gauge forces in small dimensions}\label{sec:small}
+
+\begin{proposition}\label{prop:lower}
+In the notation of Section~\ref{sec:sph}, for any origin-symmetric convex body $K$ with isotropic uniform law in dimensions
+$3\le n\le 12$, $Q\le T$ implies $\E_\sigma X>A$.
+\end{proposition}
+Theorem~\ref{th:body} follows in these dimensions from
+Propositions~\ref{prop:upper} and~\ref{prop:lower}, since
+$\log(50001/50000)>12\cdot 10^{-6}$. We devote the rest of the
+paper to the lower bound and the arithmetic used in the proof.
+
+Suppose $Q\le T$ and $\E_\sigma X\le A$.
+Put $U=X/a$ and $D=H/\sqrt 3$ in this and the next section,
+where $D$ now denotes a number. The support bounds in
+Lemma~\ref{lem:scalar} give $1\le U\le D$. We have
+\begin{equation}\label{eq:three}
+ \E_\nu(1-X^{-2})=0,\quad \E_\nu(1/T-X^n)\le 0,\quad
+ \E_\nu\bigl[X^n(X-A)\bigr]\le 0 .
+\end{equation}
+The last inequality follows by canceling the weight in $\nu$.
+Also $Q\ge A^{-n}$ by Jensen.
+
+\subsection*{Dimensions eleven and twelve}
+
+For $(n,h,z)$ equal to $(11,1.1061,.166646)$ or
+$(12,1.1096,.153840)$ put
+\[
+ k=\frac{h^{n+1}}{n-(n+2)z/h^2},\qquad
+ g(x)=x+kx^{-n}(1-z/x^2).
+\]
+Here $0<z<a^2<h^2$, $k>0$, $g(a)>g(h)$ and
+$g(h)-k(1-z)T>A+.0009$ by the arithmetic below.
+Since $g'(h)=0$ and $x^{n+3}g'(x)=x^{n+3}-nkx^2+(n+2)kz$
+decreases then increases on the positive axis,
+$g(x)\ge g(h)$ on $[a,\infty)$. Indeed the endpoint comparison
+excludes $h$ being a local maximum or a stationary point of an
+increasing function. By \eqref{eq:iso},
+$\E_\sigma X=\E_\sigma g(X)-k(1-z)Q>A$, a contradiction.
+
+\subsection*{Constraints from parallel sections}
+
+Let $Z$ be uniform on $K$. For a unit $v$ let $f_v$ be the density
+of $|v\cdot Z|/H$ on the positive half-axis. Use the representative
+continuous inside its support, with its right limit at zero, left
+limit at the upper endpoint, and zero beyond. Put
+\[
+ c=2\kappa_{n-1}/\kappa_n,\quad C(v)=f_v(0),\qquad
+ D_t(u)=c u(1-t^2u^2)_+^{(n-1)/2}.
+\]
+Then
+\begin{equation}\label{eq:density}
+ D\le C(v)\le n,\qquad
+ \E_{\sigma(v)} f_v(t)=\E_\nu D_t(U)\quad(0<t<1).
+\end{equation}
+Indeed a density bounded by $C$ on the half-axis has second moment
+at least $1/(3C^2)$ by filling from zero. Here the second moment
+is $H^{-2}$. For the other bound, the tangent at zero to the
+$n$-th root of the tail bounds the tail above by
+$(1-C(v)t/n)_+^n$. Integrate against $2t\,dt$.
+To average the densities, condition on the direction of $Z$.
+Its radius is the product of $H/U$ and an independent variable
+with density $nr^{n-1}$ on $(0,1)$. Averaging over $v$ therefore
+gives the law of an absolute coordinate of a uniform Euclidean
+unit ball point divided by $U$, with independent factors.
+The density of that coordinate is $c(1-t^2)_+^{(n-1)/2}$ for $t>0$.
+Equality of densities holds almost everywhere, hence everywhere
+on $(0,1)$ by left limits and bounded convergence.
+
+We bound $f_v(t)$ for $1/D<t<1$. For $0\le z\le 1$ set
+\[
+ m_i(z)=\int_0^1 x^i(1-x+zx)^{n-1}\,dx
+  =\frac{(n-1)!}{(n+i)!}\sum_{j=0}^{n-1}\frac{(j+i)!}{j!}z^j
+ \quad(i=0,1,2).
+\]
+This follows by binomial expansion and beta integration. Write $z_t$
+for the solution in $(0,1)$ of $t^2m_2(z)/m_0(z)=H^{-2}$.
+The ratio on the left increases strictly from $t^2/H^2$ to $t^2/3$,
+since the average of $(j+1)(j+2)$ under weights proportional to
+$z^j$ increases with $z$. We claim
+\begin{equation}\label{eq:universal}
+ f_v(t)\le \frac{z_t^{n-1}}{t m_0(z_t)} .
+\end{equation}
+Compare $f_v$ to the probability density proportional to
+$(1-x/t+z_t x/t)^{n-1}$ on $[0,t]$ and zero beyond. Its second
+moment is $H^{-2}$. If $f_v$ is larger at $t$, its support reaches $t$.
+Its $(n-1)$-st root is concave there by Brunn--Minkowski on
+sections. Subtract the affine comparison root. Positivity at $t$
+implies that the original density difference has signs first minus
+then plus, including the part beyond $t$. There is strict positivity
+on a left neighborhood of $t$. Equal mass now forces the actual second
+moment to be larger, a contradiction.
+
+We also use a bound depending on the central value. Suppose
+$C(v)\le h$ and $ht>1$. For any $0\le z<1$ put
+\[
+ s=\frac{1/h-t m_0(z)}{1-m_0(z)},\qquad l=t-s .
+\]
+If
+\begin{equation}\label{eq:plateau}
+ 0\le s<t,\qquad
+ h\left[\frac{s^3}3+l\bigl(s^2m_0(z)+2slm_1(z)+l^2m_2(z)\bigr)\right]\ge H^{-2},
+\end{equation}
+then $f_v(t)\le h z^{n-1}$. Indeed take the comparison density
+equal to $h$ up to $s$, then $h(1-x+zx)^{n-1}$ at $s+lx$ for $0\le x\le 1$,
+and zero beyond $t$. Its mass is one and its second moment is the
+left expression in \eqref{eq:plateau}. On the initial plateau
+$f_v$ is at most $h$. The same crossing argument on $[s,t]$
+gives the assertion.
+
+\subsection*{Variation of the central sections}
+
+In dimensions three through six we use a second constraint on $C(v)$.
+Write $\mathcal R$ for normalized averaging over the unit sphere in
+$v^\perp$. Set $W=c U X^{-n}$ and $J=X^{-n-2}$. By polar integration
+in that hyperplane,
+\begin{equation}\label{eq:funk}
+ C(v)=\frac{2H|K\cap v^\perp|_{n-1}}{|K|}
+     =\frac{(\mathcal R W)(v)}{Q},\qquad
+ \E_\sigma C=c\,\E_\nu U\in[c/a,c A/a].
+\end{equation}
+For the range use $\E_\nu X^{-2}=1$ and
+$\E_\nu X\le\E_\sigma X$ by opposite monotonicity of $X$ and $X^{-n}$.
+
+Let $\lambda_2=1/(n-1)$, $\lambda_4=3/((n-1)(n+1))$.
+For real constants $b,s,r$ define a function of $u$, with
+$x=au$, $w=c u x^{-n}$ and $j=x^{-n-2}$, by
+\[
+ R(u)=A^n x^n\left[\lambda_4^2(w-b)^2+
+       (\lambda_2^2-\lambda_4^2)(w-b-s(j-r))^2\right].
+\]
+For any interval $[m-\eta,m+\eta]$ containing $[c/a,c A/a]$,
+\begin{equation}\label{eq:variance}
+ \E_\sigma (C-m)^2\le \E_\nu R(U)+\eta^2 .
+\end{equation}
+
+To see this, the equatorial average acts on harmonics of degree
+$2i$ by the scalar
+\[
+ (-1)^i\prod_{k=1}^i\frac{2k-1}{n+2k-3}.
+\]
+Indeed a homogeneous harmonic polynomial is represented by a
+symmetric tensor with every pair trace zero. The moment tensor
+of degree $2i$ of a uniform direction in $v^\perp$ is the sum
+over pairings of copies of $I_n-vv^\top$ divided by
+$(n-1)(n+1)\cdots(n+2i-3)$. This follows by expanding the Gaussian
+moment generating function and dividing by the independent radial
+moment. Contraction leaves only the $-vv^\top$ terms.
+Odd degrees average to zero. Different degrees of harmonics are
+orthogonal on the sphere by the same Gaussian pairing argument.
+For completeness, in the polynomial inner product making monomials
+orthogonal with squared norms their multi-index factorials,
+multiplication by squared radius is adjoint to the Laplacian.
+Hence a homogeneous polynomial is the sum of a harmonic polynomial
+and squared radius times a polynomial of degree two less.
+Iterating and using density of polynomials gives completeness.
+The averaging operator is an $L^2$ contraction by Jensen and
+rotation invariance.
+
+By \eqref{eq:iso}, $J$ is orthogonal to the second harmonics.
+All even multipliers from degree four on have magnitude at most
+$\lambda_4$. Hence $Q^2\Var_\sigma C$ is at most
+$\lambda_4^2 \E_\sigma(W-b)^2$ plus $\lambda_2^2-\lambda_4^2$
+times the squared second-harmonic norm of $W$.
+This projection is unchanged on replacing $W$ by $W-b-s(J-r)$.
+Bound its squared norm by the full squared norm of the replacement
+and use $d\sigma/Q^2=X^n d\nu/Q$ with $1/Q\le A^n$.
+Adding the squared mean error proves \eqref{eq:variance}.
+
+
+\section{The finite inequalities}\label{sec:cert}
+
+We give the bounds for the remaining dimensions and the arithmetic
+to reproduce them. The searches for coefficients play no role in
+the deductions. In particular the strict inequalities can be checked
+using only rational arithmetic and integer square roots.
+
+\subsection*{Conventions and short checks}
+
+Use $\pi_- =3.14159265358979323846264338327950288$ and
+$\pi_+=\pi_-+10^{-35}$. These bounds follow, for example, from
+$\pi=16\arctan(1/5)-4\arctan(1/239)$ with 28 alternating terms
+and the first omitted term. For square roots round out to consecutive
+multiples of $10^{-24}$ by integer comparison; in particular, obtain $D_-$ and $D_+$ directly by applying this outward square-root enclosure to $D=H/\sqrt 3=\sqrt{(n+1)(n+2)/6}$. For half-integer powers
+with positive exponent, evaluate the integer part exactly and multiply
+by the rounded root. Denote lower and upper bounds by subscripts
+minus and plus. Use
+\[
+ \beta_2=2/\pi,\quad\beta_3=1/2,\quad
+ \beta_{n+2}=n\beta_n/(n+1),\qquad
+ \kappa_0=1,\quad\kappa_1=2,\quad
+ \kappa_{n+2}=2\pi\kappa_n/(n+2).
+\]
+Use $\pi_-$ in the volume recurrence and the upper half-power
+in $T$ to obtain $T_+$. Use $A_\pm=a_\pm n\beta_{n,\pm}$.
+For \eqref{eq:constants} and the high-dimensional starts, writing $b_4 = B^4$ to distinguish it from the multiplier $v$ below, the
+following checks suffice. The loop endpoints are included.
+\begin{quote}\small
+\begin{tabbing}
+\hspace{1.5em}\=\hspace{1.5em}\=\kill
+\textbf{for} $n = 3, \dots, 14$ \textbf{do}\\
+\> $b_4 \gets 5(n+2)/(3(n+4))$\\
+\> \textbf{if} $n \le 12$ \textbf{then}\\
+\> \> \textbf{check} $b_4 \le A_-^4$\\
+\> \> \textbf{check} $T_+ A_+^n < 109/100$\\
+\> \> \textbf{check} $T_+^3 b_4^{n+1} < (94/100)\,A_-^{n+4}$\\
+\> \textbf{else}\\
+\> \> \textbf{check} $T_+ A_+^n < 99/100$\\
+\> \> \textbf{check} $T_+^4 b_4^n < (99/100)^4$
+\end{tabbing}
+\end{quote}
+For the two rows in dimensions eleven and twelve, a lower bound for
+$g(a)$ is $a_-+k(1-z/a_-^2)/a_+^n$. Direct substitution gives
+this lower bound larger than $g(h)$ and
+$g(h)-k(1-z)T_+>A_++9/10000$.
+
+\subsection*{Pointwise bounds whose integrals contradict the assumptions}
+
+Let $x=au$. Form
+\[
+ P_0(u)=x^n(x-A)+v(1/T-x^n)+i(1-x^{-2}),
+\]
+where $i$ and $v$ here denote positive coefficients. By \eqref{eq:three}
+its expectation at $U$ is nonpositive. For $7\le n\le 10$ put
+\[
+ P(u)=P_0(u)+j\left[D_t(u)-\frac{z_t^{n-1}}{t m_0(z_t)}\right].
+\]
+By \eqref{eq:density} and \eqref{eq:universal} its expectation is
+also nonpositive. The table gives $P(u)>1/2000$ throughout $[1,D]$
+by the subdivision check below. The last column counts the accepted
+intervals.
+\[
+\begin{array}{c|r|rrr|r}
+ n &100t&10^6 i&10^6 v&10^6 j &\#\\\hline
+7&69&215911&185123&1124227&201\\
+8&64&208586&159776&1238899&81\\
+9&59&209762&141784&1267274&58\\
+10&55&211387&128021&1319838&50
+\end{array}
+\]
+
+For all dimensions three through ten, keep the meanings of $c$ and $C$ in
+\eqref{eq:density}. Obtain $c_-$ by starting at $1,4/\pi_+$
+in dimensions one and two and multiplying the value two dimensions
+back by $n/(n-1)$. Set $c_+=c_-\pi_+/\pi_-$.
+For dimensions three through six take $m,\eta$ to be the midpoint and half-length of
+$[c_-/a_+,c_+ n\beta_{n,+}]$. To specify $R$ in
+\eqref{eq:variance} put $f=1.09$ and set $l=a_-+.06$ for $n=3,4$,
+$l=a_-+.14$ for $n=5,6$. Use
+\[
+ b=(c_-/a_-)f^{1-n},\qquad r=f^{-n-2},\qquad
+ s=\frac{(c_-/a_-)l^{1-n}-b}{l^{-n-2}-r}.
+\]
+With positive weights $i,v,e,k,j_t$ form
+\begin{align*}
+ P(u)&=P_0(u)-e c u-k(R(u)+\eta^2)+\sum_t j_t D_t(u),\\
+ F(\xi)&=e C(\xi)+k(C(\xi)-m)^2-\sum_t j_t f_\xi(t).
+\end{align*}
+Equations \eqref{eq:three}, \eqref{eq:density}, \eqref{eq:funk}
+and \eqref{eq:variance} imply $\E_\nu P(U)+\E_\sigma F\le 0$.
+The following two tables give the coefficients. In the second,
+pair the entries in each list in order, with a dash in the first
+column of numbers denoting all consecutive integers.
+\[
+\begin{array}{c|rrrr}
+ n&10^8i&10^8v&10^8e&10^8k\\\hline
+3&36922960&54225497&1288244&1294923\\
+4&36081500&38760776&1640415&1072124\\
+5&34940076&29689628&1654727&732470\\
+6&34075926&23894410&1562546&449968
+\end{array}
+\]
+\begin{center}
+\small
+\begin{tabular}{cll}
+\hline
+$n$ & $100t$ & $10^8j_t$\\
+\hline
+3&86--90&7501437, 1376149, 1473111, 1564612, 1625568\\
+ &91--95&1737935, 1812405, 1892834, 1983042, 2090307\\
+ &96--98&2140945, 2222789, 3583225\\
+4&79,80,84--86&25966262, 7536697, 3386372, 2325797, 2986669\\
+ &87--91&3104879, 3285818, 3431676, 3574622, 3702896\\
+ &92--95&3843160, 3975821, 4011750, 90127090\\
+5&73,83,84,86&66337930, 11138732, 11839451, 5066078\\
+ &87--90&5972638, 5932701, 6359218, 6602380\\
+ &91--94&6962682, 7264922, 9185022, 20166282\\
+6&67,82,83,89&92813645, 237918, 73017677, 36541258\\
+ &90--92,97&9048047, 3465285, 41691564, 266471003\\
+\hline
+\end{tabular}
+\end{center}
+The strict lower bounds and accepted interval counts are
+\[
+\begin{array}{c|rr|rr}
+ n&P&\#&F&\#\\\hline
+3&-.02495&1275&.025&32\\
+4&-.038&410&.039&20\\
+5&-.044&500&.046&14\\
+6&-.046&541&.049&14
+\end{array}
+\]
+The lower bounds in each row sum to a positive number.
+
+\subsection*{Reproduction of the interval checks}
+
+Use closed intervals. Check $P$ on $[1,D_+]$ and, when applicable,
+$F$ by the range $[D_-,n]$ of its argument $C(\xi)$.
+For each check start with the whole interval. For a current
+interval $[g,h]$ use the lower bound specified below. Accept it
+if the result strictly exceeds the tabulated lower bound.
+Otherwise bisect at the exact midpoint and check both halves.
+No rounding of midpoints is used. A depth limit of 32 suffices.
+Reaching this limit with a failed comparison counts as failure.
+
+\paragraph{Universal density bound.}
+Every $t$ used above has $Dt>1$. For \eqref{eq:universal} start with
+integers $0,10^{13}$ and bisect, rounding the midpoint integer down.
+Test $z$ equal to this integer divided by $10^{13}$, replacing the
+upper endpoint if $t^2m_2(z)>m_0(z)/H^2$, and the lower endpoint
+otherwise. At width one take the upper value of $z$. The bound increases
+with $z$ by the formula for $m_0$. Denote this rational upper bound
+by $M(t)$.
+
+\paragraph{Lower bound for $P$.}
+Write
+$L=(a^{n+1})_-$ and
+$J_0=(a^{n+1})_+ n\beta_{n,+}+v(a^n)_+$,
+using powers of $a^2=2/(n+1)$.
+Evaluate $u^n(Lu-J_0)$ at $nJ_0/((n+1)L)$ clamped to $[g,h]$,
+which minimizes this polynomial on the interval. Add
+$v/T_++i(1-1/(a^2g^2))$. For each positive density term use the
+smaller endpoint value of $D_t$ with $c_-$ and the half-power
+rounded down. This works because $D_t$ is unimodal, with its
+maximum at $tu=1/\sqrt n$. In dimensions seven through ten
+subtract $jM(t)$ and finish.
+
+For dimensions three through six subtract $e c_+ h+k\eta^2$
+and an upper bound on $kR(u)$. For this use $A_+^n(a_+h)^n$ for
+the prefactor in $R$, and use the following intervals independently:
+\[
+ w\in[c_- a_+^{-n}h^{1-n},c_+ a_-^{-n}g^{1-n}],\qquad
+ j\in[(a_+ h)^{-n-2},(a_- g)^{-n-2}].
+\]
+For each squared residual use the largest absolute value at the
+corners and square it.
+
+\paragraph{Lower bound for $F$.}
+Use $e g+k\dist(m,[g,h])^2-\sum_t j_t M_h(t)$.
+The following procedure gives $M_h(t)$ valid whenever $C(\xi)\le h$.
+If $ht\le 1$, use $\min(h,M(t))$. Otherwise initialize the bound
+at $M(t)$. If \eqref{eq:plateau} succeeds at zero, use zero.
+In the remaining case perform the following loop. Every improvement
+follows from the explicit comparison \eqref{eq:plateau}.
+\begin{quote}\small
+\begin{tabbing}
+\hspace{1.5em}\=\hspace{1.5em}\=\kill
+$\mathrm{lo} \gets 0$, $\mathrm{hi} \gets 1$\\
+\textbf{repeat} $20$ \textbf{times:}\\
+\> $z \gets (\mathrm{lo}+\mathrm{hi})/2$\\
+\> compute $s$ from $h,t,z$\\
+\> \textbf{if} $s < 0$ \textbf{then}\\
+\> \> $\mathrm{hi} \gets z$\\
+\> \textbf{else if} the second moment in \eqref{eq:plateau} is $\ge H^{-2}$ \textbf{then}\\
+\> \> $\mathrm{bound} \gets \min(\mathrm{bound},\, h z^{n-1})$\\
+\> \> $\mathrm{hi} \gets z$\\
+\> \textbf{else}\\
+\> \> $\mathrm{lo} \gets z$\\
+\textbf{return} $\mathrm{bound}$
+\end{tabbing}
+\end{quote}
+Here $s<t$ follows from $ht>1$. No optimality of a chosen $z$
+is needed. This completes the verification of the pointwise
+bounds, proving Proposition~\ref{prop:lower} and
+Theorem~\ref{th:body}.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{Chen}
+J.~Chen,
+\emph{Even counterexamples to a functional slicing conjecture},
+Zenodo (2026),
+\href{https://doi.org/10.5281/zenodo.25653149}{doi:10.5281/zenodo.25653149}
+
+\bibitem{FMS}
+M.~Fradelizi and F.~Mar\'in Sola,
+\emph{Entropy, slicing problem and functional Mahler's conjecture},
+\href{https://arxiv.org/abs/2406.07406}{arXiv:2406.07406}
+
+\bibitem{Goel26C}
+D.~Goel,
+\emph{Central Cube Sections Nearly Parallel to Every Edge Satisfy the Sharp Slicing Conjecture Strictly in Every Positive Codimension},
+Zenodo (2026),
+\href{https://doi.org/10.5281/zenodo.25670511}{doi:10.5281/zenodo.25670511}
+
+\bibitem{Goel26E}
+D.~Goel,
+\emph{Every Hyperplane Slice Through a Cube's Center Satisfies the Sharp Slicing Conjecture},
+Zenodo (2026),
+\href{https://doi.org/10.5281/zenodo.25675735}{doi:10.5281/zenodo.25675735}
+
+\bibitem{KPY}
+A.~Koldobsky, A.~Pajor, and V.~Yaskin,
+\emph{Inequalities of the Kahane--Khinchin type and sections of $L_p$-balls},
+Studia Math. \textbf{184} (2008), no.~3, 217--231,
+\href{https://doi.org/10.4064/sm184-3-2}{doi:10.4064/sm184-3-2}
+
+\bibitem{Milman}
+E.~Milman,
+\emph{Dual mixed volumes and the slicing problem},
+Adv. Math. \textbf{207} (2006), 566--598,
+\href{https://arxiv.org/abs/math/0512207}{arXiv:math/0512207}
+\end{thebibliography}
+\end{document}
