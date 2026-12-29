@@ -1,0 +1,120 @@
+version: v0.4
+project:
+  name: Cube isotropic constant margin for subspaces of Lp through exponent four and zonoid polars
+  description: >-
+    We formalize Theorem 1.1, two of its Section 1 geometric applications (unit
+    balls of real n-dimensional subspaces of Lp for 1 <= p <= 4 and polars of
+    full-dimensional centered zonoids; central sections of crosspolytopes have
+    no separate Lean statement), and Theorem 1.2 of the paper. For every
+    admissible potential V(z) = integral phi(abs(u . z)) d rho(u, phi) in
+    dimension n >= 3, the sublevel body K = {z | V(z) <= 1} satisfies the
+    dimension-uniform strict cube bound L_K < exp(-10^-6) / sqrt(12)
+    (thm_1_1_body), yielding the same bound for all real n-dimensional Lp
+    subspace unit balls with 1 <= p <= 4 (cor_1_1_lp_subspace) and all polars
+    of full-dimensional origin-symmetric zonoids (cor_1_1_zonoid_polar). For
+    every dimension n >= 1, the normalized exponential density proportional to
+    exp(-V) satisfies (h(g) - (1/2) log det Cov(g)) / n >= (1/2) log(2 pi e) -
+    (1/4) log(5/3) > 1.2912 (thm_1_2_law). The Section 5 inequalities needed
+    for the proof are verified inside Lean's kernel without external scripts or
+    additional axioms; for n = 7 to 10 Lean checks 0 < P instead of P > 1/2000.
+  authors: [Dave Goel]
+  license: CC-BY-NC-SA-4.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.MG, math.FA, math.PR]
+  msc2020: [52A40, 52A20, 46B20, 60E15]
+sources:
+- title: "Real $L_p$-Subspace Unit Balls Through Exponent Four Uniformly Beat the Cube's Isotropic Constant from Dimension Three"
+  authors: [Dave Goel]
+  id: "10.5281/zenodo.25686557"
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25686557
+  relationship: formalizes
+  note: "Version 1, December 27, 2026, DOI 10.5281/zenodo.25686558."
+related_formalizations:
+- id: "https://github.com/mathschaeffner/EllipticRegularityLean/commit/1e29da02bcc6e3c2359a5b8e0559e76d02ec4002"
+  relationship: builds-on
+  note: "Selected Brunn-Minkowski and Prekopa-Leindler modules at 1e29da02bcc6e3c2359a5b8e0559e76d02ec4002 in PowersSlicing/Brunn/ under Apache-2.0. See THIRD_PARTY.md and licenses/LICENSE.elliptic."
+- id: "https://github.com/david44hello/paper_isotropic_log_concave_projection_entropy/commit/522c4dbcb07868c3f63bfdbeea66a8986bc4d541"
+  relationship: builds-on
+  note: "PowersSlicing/Entropy/{Basic,Affine,Gibbs}.lean shares the three differential-entropy, affine-covariance, and Gibbs relative-entropy modules from a common entropy library (matching the corresponding public modules at 522c4dbcb07868c3f63bfdbeea66a8986bc4d541 after namespace renaming to PowersSlicing.Entropy). This formalization adds Theorem 1.2 (thm_1_2_law) via scalar comparison and scaled-Gaussian cross-entropy for admissible potentials, together with Theorem 1.1 (thm_1_1_body) and its Lp-subspace and zonoid-polar applications (cor_1_1_lp_subspace, cor_1_1_zonoid_polar) via spherical comparison, spherical harmonic central-section variance bounds, and kernel-verified interval covers."
+prover:
+  name: Lean
+  version: v4.37.1
+dependencies:
+- name: mathlib
+  version: v4.37.1
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+summary:
+  title: Cube isotropic constant margin for subspaces of Lp through exponent four and zonoid polars
+  abstract: >-
+    For every dimension n >= 3 and every admissible potential V(z) built as a
+    finite positive Borel mixture of phi(abs(u . z)), where almost every phi is
+    continuous and nonnegative, satisfies phi(0) = 0 and phi(1) = 1, and obeys
+    shape condition (i) or (ii), and the support of the directions spans R^n,
+    the sublevel body K = {z | V(z) <= 1} has isotropic constant strictly below
+    exp(-10^-6) / sqrt(12). This covers unit balls of all real n-dimensional
+    subspaces of Lp for 1 <= p <= 4 and polars of all full-dimensional centered
+    zonoids. For every dimension n >= 1, the normalized exponential law
+    proportional to exp(-V) has per-coordinate affine-invariant differential
+    entropy at least (1/2) log(2 pi e) - (1/4) log(5/3) > 1.2912. All proofs,
+    including the finite rational interval covers in dimensions 3 through 10,
+    are formally verified in Lean 4 using only the three standard axioms.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  scope: >-
+    Theorem 1.1 (thm_1_1_body), its Lp-subspace and polar-zonoid applications
+    (cor_1_1_lp_subspace, cor_1_1_zonoid_polar), and Theorem 1.2 (thm_1_2_law).
+    Supporting results Lemma 2.1, Proposition 3.1, and Proposition 4.1 are also
+    proved in the library and kept outside the registry comparison. No outside
+    mathematical results or unchecked computations are assumed.
+automation:
+  methods:
+  - method: agent
+    models: [Gemini, ChatGPT]
+    tool_setup: "Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    No weaker statement. Lean requires admissible phi only almost everywhere,
+    parameterizes Lp subspaces by a basis, and defines centered zonoids as
+    symmetric convex bodies whose support function is a uniform limit on
+    S^{n-1} of finite sums of centered segment support functions. Central
+    sections of crosspolytopes (the p = 1 finite-measure case) and the
+    abstract's comparison of 1.2912 with (1/2) log 12 have no separate Lean
+    statement. In Section 5, the interval covers check the same bounds for
+    n = 3 to 6 and the sufficient strict positivity 0 < P (rather than
+    P > 1/2000) for n = 7 to 10 using fixed-scale (10^12) directed integer
+    interval arithmetic with decide; the spherical constants (n = 3 to 14) and
+    tangent bounds (n = 11, 12) use rational bounds with norm_num.
+alignment:
+  statements:
+  - paper_ref: "Theorem 1.1"
+    lean_name: PowersSlicing.Paper.thm_1_1_body
+    notes: "Dimension n >= 3; finite positive Borel measure rho on S^{n-1} x C([0, infinity), R) with spanning direction support and a.e. admissible phi satisfying condition (i) or (ii); concludes isotropicConstant (sublevelBody rho) < exp(-10^-6) / sqrt(12)."
+  - paper_ref: "Section 1 (Lp subspaces)"
+    lean_name: PowersSlicing.Paper.cor_1_1_lp_subspace
+    notes: "Real n-dimensional subspace of Lp(mu) with n >= 3, 1 <= p <= 4, spanned by n AEStronglyMeasurable p-integrable functions such that every linear combination with a nonzero coefficient vector has strictly positive Lp-norm; concludes isotropicConstant (lpSubspaceBall mu p f) < exp(-10^-6) / sqrt(12)."
+  - paper_ref: "Section 1 (zonoid polars)"
+    lean_name: PowersSlicing.Paper.cor_1_1_zonoid_polar
+    notes: "Full-dimensional origin-symmetric zonoid Z in R^n with n >= 3 (origin-symmetric compact convex body with nonempty interior whose support function is uniformly approximated on S^{n-1} by finite sums of centered segment support functions); concludes isotropicConstant (polarBody Z) < exp(-10^-6) / sqrt(12)."
+  - paper_ref: "Theorem 1.2"
+    lean_name: PowersSlicing.Paper.thm_1_2_law
+    notes: "Dimension n >= 1; admissible potential V(z) as in (1.1); concludes per-coordinate affine-invariant differential entropy of expDensity (potential rho) is at least (1/2) log(2 pi e) - (1/4) log(5/3) and strictly exceeds 1.2912."
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."

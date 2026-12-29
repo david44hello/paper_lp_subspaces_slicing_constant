@@ -1,0 +1,16 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "PowersSlicing.Paper.thm_1_1_body",
+    "PowersSlicing.Paper.cor_1_1_lp_subspace",
+    "PowersSlicing.Paper.cor_1_1_zonoid_polar",
+    "PowersSlicing.Paper.thm_1_2_law"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
