@@ -15,11 +15,13 @@ namespace PowersSlicing
 
 /-! # Core Definitions
 
-All public definitions used by the paper's statements live in this single file:
+Paper-specific public definitions used by the paper's statements live in this file
+(while differential entropy `PowersSlicing.Entropy.entropy`, `mean`, and `cov` originate in the
+imported `PowersSlicing/Entropy/Basic.lean` and `PowersSlicing/Entropy/Affine.lean` modules):
 - Admissible scalar functions satisfying condition (i) or (ii) of §1
 - Admissible finite positive measures `ρ` on `S^{n-1} × C([0, ∞), ℝ)` with spanning directional support
 - Potential `V(z) = ∫ φ(|u · z|) dρ(u, φ)` and sublevel body `K = {z | V(z) ≤ 1}`
-- Isotropic constant `L_K`, differential entropy `h(Z)`, and exponential density `e^{-V} / ∫ e^{-V}`
+- Isotropic constant `L_K` and exponential density `e^{-V} / ∫ e^{-V}` (using `entropy`, `mean`, and `cov` from `PowersSlicing.Entropy`)
 - Unit balls of finite-dimensional subspaces of `L_p` and polars of full-dimensional centered zonoids
 - Reference variables and spherical constants for Lemma 2.1, Proposition 3.1, and Proposition 4.1
 -/
@@ -100,7 +102,9 @@ structure SymConvexBody {n : ℕ} (K : Set (Vec n)) : Prop where
   interiorNonempty : (interior K).Nonempty
   symm : ∀ x ∈ K, -x ∈ K
 
-/-- Uniform probability density `1_K / |K|` on a measurable set `K ⊂ ℝ^n`. -/
+/-- Normalized indicator `1_K / |K|` on `K ⊂ ℝ^n`; this is the uniform probability density on `K`
+whenever `K` is measurable with positive finite volume (and `0` under Lean's totalization when
+`volume.real K = 0`). -/
 def unifDensity {n : ℕ} (K : Set (Vec n)) : Vec n → ℝ :=
   K.indicator (fun _ => (volume.real K)⁻¹)
 
@@ -115,7 +119,8 @@ structure IsIsotropicBody {n : ℕ} (K : Set (Vec n)) : Prop where
   mean_zero : Entropy.Affine.mean (unifDensity K) = 0
   cov_one : Entropy.Affine.cov (unifDensity K) = 1
 
-/-- Normalized exponential probability density `e^{-V(z)} / ∫ e^{-V}` on `ℝ^n`. -/
+/-- Ratio `e^{-V(z)} / ∫ e^{-V}` on `ℝ^n`; this is a normalized exponential probability density
+whenever `x ↦ Real.exp (-V x)` is integrable with strictly positive integral. -/
 def expDensity {n : ℕ} (V : Vec n → ℝ) : Vec n → ℝ :=
   fun z => Real.exp (-V z) / (∫ x, Real.exp (-V x))
 
@@ -138,7 +143,10 @@ structure IsIsotropicLogConcave {n : ℕ} (g : Vec n → ℝ) : Prop where
 
 /-! ## Subspaces of `L_p` and polars of centered zonoids (§1 applications) -/
 
-/-- Unit ball (in coordinates) of the `n`-dimensional subspace of `L_p(μ)` spanned by `f`. -/
+/-- Coordinate sublevel set `{c ∈ ℝ^n : ∫ |∑ c_i f_i|^p dμ ≤ 1}`; when `p ≥ 1`, each `f i` is
+`AEStronglyMeasurable` with `|f i|^p` integrable, and every nonzero linear combination has
+strictly positive `p`-th moment, this is the coordinate unit ball of the `n`-dimensional subspace
+of `L_p(μ)` spanned by `f`. -/
 def lpSubspaceBall {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) {n : ℕ}
     (p : ℝ) (f : Fin n → Ω → ℝ) : Set (Vec n) :=
   {c : Vec n | ∫ ω, |∑ i : Fin n, c i * f i ω| ^ p ∂μ ≤ 1}
@@ -212,7 +220,8 @@ def densRefDExp (φ : ℝ → ℝ) : ℝ :=
 def unifIntervalExp (φ : ℝ → ℝ) : ℝ :=
   (Real.sqrt 3)⁻¹ * ∫ t in Set.Ioo (0 : ℝ) (Real.sqrt 3), φ t
 
-/-- Normalized spherical probability measure `σ` on `S^{n-1} ⊂ EuclideanSpace ℝ (Fin n)`. -/
+/-- Normalized spherical measure `σ` on `S^{n-1} ⊂ EuclideanSpace ℝ (Fin n)`; for `0 < n`,
+this is the uniform probability measure on `S^{n-1}`. -/
 def sphereProb (n : ℕ) : Measure (Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1) :=
   (volume.toSphere (Set.univ : Set (Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1)))⁻¹ •
     (volume.toSphere : Measure (Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1))

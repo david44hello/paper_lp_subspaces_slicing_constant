@@ -18,7 +18,7 @@ Theorem numbers as in version 1 of the paper.
 
 Dave Goel
 
-The paper's link is on the [front page of this repository](https://github.com/david44hello/paper_lp_subspaces_slicing_constant).
+Paper: [Zenodo concept DOI 10.5281/zenodo.25686557](https://doi.org/10.5281/zenodo.25686557) (version 1: [10.5281/zenodo.25686558](https://doi.org/10.5281/zenodo.25686558)); repository: [david44hello/paper_lp_subspaces_slicing_constant](https://github.com/david44hello/paper_lp_subspaces_slicing_constant).
 
 ## Results
 
@@ -30,7 +30,7 @@ Let $V(z) = \int \varphi(|u \cdot z|)\, d\rho(u, \varphi)$ be a potential on $\m
 * **Theorem 1.2 (`PowersSlicing.Paper.thm_1_2_law`).** For every dimension $n \ge 1$ and every admissible potential $V$, the normalized exponential density $g(z) = e^{-V(z)} / \int e^{-V}$ satisfies
   $$\frac{h(g) - \frac{1}{2}\log\det\operatorname{Cov}(g)}{n} \ge \frac{1}{2}\log(2\pi e) - \frac{1}{4}\log\frac{5}{3} > 1.2912.$$
 
-The general symmetric slicing conjecture and entropy conjecture remain open and are not claimed here. Mixtures of exponents in $[1, 4]$ follow from `thm_1_1_body` together with `PowersSlicing.rpow_admissible` in `PowersSlicing/Witness.lean` (outside the registry comparison). Central sections of crosspolytopes (the $p = 1$ finite-measure case of `cor_1_1_lp_subspace`), the comparison of $1.2912$ with $\frac{1}{2}\log 12$ in the abstract, the remarks on dimensions one and two, and the two explicit example functions of Section 1 have no separate Lean statements. The [claim map](CLAIM_MAP.tsv) distinguishes the four compared headline declarations (`thm_1_1_body`, `cor_1_1_lp_subspace`, `cor_1_1_zonoid_polar`, `thm_1_2_law`) from the supporting propositions and lemmas proved in the library (`lem_2_1_scalar_body`, `lem_2_1_scalar_density`, `prop_3_1_upper_small`, `prop_3_1_upper_large`, `prop_4_1_lower`). The [guide](WHAT_TO_READ.md) describes the definitions, proof structure, and kernel-checked interval certificates.
+The general symmetric slicing conjecture and entropy conjecture remain open and are not claimed here. Mixtures of exponents in $[1, 4]$ follow from `thm_1_1_body` together with `PowersSlicing.rpow_admissible` in `PowersSlicing/Witness.lean` (outside the registry comparison). Central sections of crosspolytopes (the $p = 1$ case of `cor_1_1_lp_subspace` with counting measure on a finite set), the comparison of $1.2912$ with $\frac{1}{2}\log 12$ in the abstract, the remarks on dimensions one and two, and the two explicit example functions of Section 1 have no separate Lean statements. The [claim map](CLAIM_MAP.tsv) distinguishes the four compared headline declarations (`thm_1_1_body`, `cor_1_1_lp_subspace`, `cor_1_1_zonoid_polar`, `thm_1_2_law`) from the supporting propositions and lemmas proved in the library (`lem_2_1_scalar_body`, `lem_2_1_scalar_density`, `prop_3_1_upper_small`, `prop_3_1_upper_large`, `prop_4_1_lower`). The [guide](WHAT_TO_READ.md) describes the definitions, proof structure, and kernel-checked interval certificates.
 
 ## Assumptions and sources
 

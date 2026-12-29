@@ -99,7 +99,9 @@ structure SymConvexBody {n : ℕ} (K : Set (Vec n)) : Prop where
   interiorNonempty : (interior K).Nonempty
   symm : ∀ x ∈ K, -x ∈ K
 
-/-- Uniform probability density `1_K / |K|` on a measurable set `K ⊂ ℝ^n`. -/
+/-- Normalized indicator `1_K / |K|` on `K ⊂ ℝ^n`; this is the uniform probability density on `K`
+whenever `K` is measurable with positive finite volume (and `0` under Lean's totalization when
+`volume.real K = 0`). -/
 def unifDensity {n : ℕ} (K : Set (Vec n)) : Vec n → ℝ :=
   K.indicator (fun _ => (volume.real K)⁻¹)
 
@@ -108,11 +110,15 @@ def isotropicConstant {n : ℕ} (K : Set (Vec n)) : ℝ :=
   (Entropy.Affine.cov (unifDensity K)).det ^ (1 / (2 * (n : ℝ))) /
     (volume.real K) ^ (1 / (n : ℝ))
 
-/-- Normalized exponential probability density `e^{-V(z)} / ∫ e^{-V}` on `ℝ^n`. -/
+/-- Ratio `e^{-V(z)} / ∫ e^{-V}` on `ℝ^n`; this is a normalized exponential probability density
+whenever `x ↦ Real.exp (-V x)` is integrable with strictly positive integral. -/
 def expDensity {n : ℕ} (V : Vec n → ℝ) : Vec n → ℝ :=
   fun z => Real.exp (-V z) / (∫ x, Real.exp (-V x))
 
-/-- Unit ball (in coordinates) of the `n`-dimensional subspace of `L_p(μ)` spanned by `f`. -/
+/-- Coordinate sublevel set `{c ∈ ℝ^n : ∫ |∑ c_i f_i|^p dμ ≤ 1}`; when `p ≥ 1`, each `f i` is
+`AEStronglyMeasurable` with `|f i|^p` integrable, and every nonzero linear combination has
+strictly positive `p`-th moment, this is the coordinate unit ball of the `n`-dimensional subspace
+of `L_p(μ)` spanned by `f`. -/
 def lpSubspaceBall {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) {n : ℕ}
     (p : ℝ) (f : Fin n → Ω → ℝ) : Set (Vec n) :=
   {c : Vec n | ∫ ω, |∑ i : Fin n, c i * f i ω| ^ p ∂μ ≤ 1}

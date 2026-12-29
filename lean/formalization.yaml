@@ -93,9 +93,10 @@ fidelity:
     parameterizes Lp subspaces by a basis, and defines centered zonoids as
     symmetric convex bodies whose support function is a uniform limit on
     S^{n-1} of finite sums of centered segment support functions. Central
-    sections of crosspolytopes (the p = 1 finite-measure case) and the
-    abstract's comparison of 1.2912 with (1/2) log 12 have no separate Lean
-    statement. In Section 5, the interval covers check the same bounds for
+    sections of crosspolytopes (the p = 1 case with counting measure on a
+    finite set) and the abstract's comparison of 1.2912 with (1/2) log 12 have
+    no separate Lean statement. In Section 5, the interval covers check the same
+    bounds for
     n = 3 to 6 and the sufficient strict positivity 0 < P (rather than
     P > 1/2000) for n = 7 to 10 using fixed-scale (10^12) directed integer
     interval arithmetic with decide; the spherical constants (n = 3 to 14) and

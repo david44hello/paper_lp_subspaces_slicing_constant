@@ -1509,7 +1509,9 @@ private lemma integral_pow_eq_tail {f : ℝ → ℝ} {k : ℕ} (hk : 1 ≤ k)
     (setIntegral_nonneg measurableSet_Ioi hS_nn)
     (setIntegral_nonneg measurableSet_Ioi fun t ht => mul_nonneg (pow_nonneg ht.le k) (hf_nn t ht))).mp h1).symm
 
-/-- Single-crossing tail comparison gives `a₁ ∫ min(t^k, c) f₁ ≤ a₂ ∫ min(t^k, c) f₂` for all `c ≥ 0`. -/
+/-- Single-crossing tail comparison together with the full weighted `k`-th moment inequality
+`a₁ ∫ t^k f₁ ≤ a₂ ∫ t^k f₂` (`hmom`, for `1 ≤ k`, `0 ≤ a₁, a₂`, and nonnegative integrable `f₁, f₂`
+with integrable `k`-th moments) gives `a₁ ∫ min(t^k, c) f₁ ≤ a₂ ∫ min(t^k, c) f₂` for all `c ≥ 0`. -/
 private lemma tail_crossing_min_le {f₁ f₂ : ℝ → ℝ} {k : ℕ} (hk : 1 ≤ k) {a₁ a₂ : ℝ}
     (_ha₁ : 0 ≤ a₁) (_ha₂ : 0 ≤ a₂)
     (hf₁_nn : ∀ t ∈ Ioi (0 : ℝ), 0 ≤ f₁ t) (hf₂_nn : ∀ t ∈ Ioi (0 : ℝ), 0 ≤ f₂ t)
@@ -3545,7 +3547,8 @@ private lemma unifIntervalExp_pow_four : unifIntervalExp (fun t => t ^ 4) = 9 / 
   field_simp [hs3_pos.ne']
 
 /-- Unified Step 4: for any antitone probability density `fY` on `Ioi 0` with finite 4th moment,
-`d * E[φ(Y / d)] ≤ M * E[φ(I)]` under `AdmissibleCondII φ`. -/
+parameters `0 < d ≤ M` satisfying the 4th-moment bound `E[Y^4] / E[I^4] ≤ M * d^3` (`hB4`), and
+`AdmissibleFn φ` with `AdmissibleCondII φ`, we have `d * E[φ(Y / d)] ≤ M * E[φ(I)]`. -/
 private lemma refY_le_unifInterval_of_antitone {fY : ℝ → ℝ} {d M : ℝ}
     (hfY_nn : ∀ t ∈ Ioi (0 : ℝ), 0 ≤ fY t) (hfY_int : IntegrableOn fY (Ioi 0))
     (hfY_mass : (∫ t in Ioi (0 : ℝ), fY t) = 1)

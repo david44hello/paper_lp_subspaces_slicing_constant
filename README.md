@@ -2,6 +2,8 @@
 
 Dave Goel
 
+Paper: [Zenodo concept DOI 10.5281/zenodo.25686557](https://doi.org/10.5281/zenodo.25686557) (version 1: [10.5281/zenodo.25686558](https://doi.org/10.5281/zenodo.25686558)).
+
 What is in this repository:
 
 - `lean/`: Lean 4 formalization, registry statement file, comparator configuration, and verification script (see [lean/README.md](lean/README.md)).
