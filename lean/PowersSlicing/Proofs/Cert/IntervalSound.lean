@@ -404,8 +404,9 @@ theorem DtFn_min_on_Icc {n : ℕ} (hn : 3 ≤ n) {t L R u : ℝ}
 
 /-! ## Interval Cover Soundness -/
 
-/-- A list of `(L, R, payload)` intervals covers `[start, stop]` if the first starts `≤ start`,
-adjacent intervals overlap (`prev.R ≥ next.L`), and the last ends `≥ stop`. -/
+/-- Checks a directional chain condition on a list of intervals: the first satisfies
+`getL x ≤ start`, each successor satisfies `getL next ≤ getR prev`, and the last satisfies
+`stop ≤ getR last` (sufficient to cover `[start, stop]` via `checkChain_covers`). -/
 def checkChain {α : Type} (getL getR : α → Int) (start stop : Int) : List α → Bool
   | [] => false
   | x :: xs => decide (getL x ≤ start) && go (getR x) xs

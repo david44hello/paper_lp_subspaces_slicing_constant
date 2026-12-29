@@ -21,15 +21,15 @@ Proves `thm_1_2_law_proof` completely from:
 - `Potential.whitening_exp` (whitening to isotropic `expDensity (potential ρ')`)
 - `Moments.densRef_A`, `Moments.densRef_B4`, `Moments.densRef_quarter_cond`
 - `Scalar.lem_2_1_scalar_density_proof` (at `d = M = B = (5/3)^{1/4}`)
-- `Entropy.Gibbs.entropy_le_cross_entropy` (relative entropy against scaled Gaussian `N(0, B^{-2} I_n)`)
+- `Entropy.entropy_le_cross_entropy` (in `PowersSlicing/Entropy/Gibbs.lean`, bounding the entropy of the scaled Gaussian `N(0, B^{-2} I_n)` by its cross-entropy against the whitened exponential density `g'`)
 - Explicit numeric check `(1/2) log(2πe) - (1/4) log(5/3) > 1.2912`.
 -/
 
-/-- 1D scaled Gaussian probability density `x ↦ B / √(2π) * exp(-B² x² / 2)`. -/
+/-- 1D scaled Gaussian formula `x ↦ B / √(2π) * exp(-B² x² / 2)` (a probability density when `0 < B`). -/
 def scaledGauss1D (B : ℝ) (x : ℝ) : ℝ :=
   B / Real.sqrt (2 * Real.pi) * Real.exp (-(B * x) ^ 2 / 2)
 
-/-- `n`-dimensional product scaled Gaussian density `x ↦ ∏ i, scaledGauss1D B (x i)`. -/
+/-- `n`-dimensional product scaled Gaussian formula `x ↦ ∏ i, scaledGauss1D B (x i)` (a probability density when `0 < B`). -/
 def scaledGauss (n : ℕ) (B : ℝ) (x : Vec n) : ℝ :=
   ∏ i : Fin n, scaledGauss1D B (x i)
 

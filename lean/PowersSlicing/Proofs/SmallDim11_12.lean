@@ -19,8 +19,9 @@ Proves `prop_4_1_lower_11_12` completely from `Spherical.eq_iso_trace`,
 `Spherical.scaledGauge_bounds`, `Spherical.scaledGauge_integrable`, and `Cert.dim11_12_arithmetic`.
 -/
 
-/-- The auxiliary scalar function `g(x) = x + k x^{-n} (1 - z / x^2)` achieves its minimum on
-`[a, ∞)` at `h` whenever `0 < z < a^2 < h^2`, `k = h^{n+1}/(n - (n+2)z/h^2) > 0`, and `g(a) > g(h)`. -/
+/-- For `1 ≤ n`, the auxiliary scalar function `g(x) = x + k x^{-n} (1 - z / x^2)` achieves its
+minimum on `[a, ∞)` at `h` whenever `0 < a < h`, `0 < z < a^2`,
+`k = h^{n+1}/(n - (n+2)z/h^2) > 0`, and `g(a) > g(h)`. -/
 theorem tangent_min_on_Ici {n : ℕ} (hn : 1 ≤ n) {a h z k : ℝ}
     (ha : 0 < a) (hz : 0 < z) (hza : z < a ^ 2) (hah : a < h) (hk : 0 < k)
     (hkeq : k = h ^ (n + 1) / ((n : ℝ) - ((n : ℝ) + 2) * z / h ^ 2))

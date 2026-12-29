@@ -16,8 +16,8 @@ namespace PowersSlicing.Proofs.ParallelSections
 /-! # Parallel Section Densities, Universal Bound, and Plateau Bound (§4)
 
 Proves for any origin-symmetric isotropic convex body `K ⊂ ℝ^n` (`3 ≤ n ≤ 12`):
-- `sectionDensity K v t`: the continuous representative `f_v(t)` of the density of `|v · Z| / H`
-  for `Z ~ U_K`, with `C_K(v) = f_v(0)`.
+- `sectionDensity K v t`: the closed-slice representative `f_v(t)` of the density of `|v · Z| / H`
+  for `Z ~ U_K` (proved left-continuous on `(0, ∞)` and right-continuous at `0`), with `C_K(v) = f_v(0)`.
 - Density bounds and spherical average (equation (4.2)):
   `H / √3 ≤ C(v) ≤ n` and `∫ v, f_v(t) ∂σ = E_ν[D_t(U)]` for `0 < t < 1`.
 - Universal witness bound (equation (4.3)):
@@ -41,9 +41,10 @@ def polyM (n i : ℕ) (z : ℝ) : ℝ :=
   ((Nat.factorial (n - 1) : ℝ) / (Nat.factorial (n + i) : ℝ)) *
     ∑ j ∈ Finset.range n, ((Nat.factorial (j + i) : ℝ) / (Nat.factorial j : ℝ)) * z ^ j
 
-/-- Continuous representative `f_v(t)` of the density of `|v · Z| / H_n` on `[0, ∞)`
+/-- Closed-slice representative `f_v(t)` of the density of `|v · Z| / H_n` on `[0, ∞)`
 for `Z ~ U_K`: `(2 H_n / |K|) * vol_{n-1}(K ∩ {x | v · x = H_n t})`, computed in an orthonormal
-basis of the orthogonal complement `(ℝ ∙ v)ᗮ`. -/
+basis of the orthogonal complement `(ℝ ∙ v)ᗮ` (proved left-continuous on `(0, ∞)` and
+right-continuous at `0`). -/
 def sectionDensity {n : ℕ} (K : Set (Vec n))
     (v : Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1) (t : ℝ) : ℝ :=
   if h : 0 ≤ t then

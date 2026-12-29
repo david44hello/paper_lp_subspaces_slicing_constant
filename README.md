@@ -38,7 +38,7 @@ Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_lp_sub
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
 - **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-27 12:51:08 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981837** (`2026-12-27 13:04:59 UTC`)
-- **`lean_v1`** — [`timestamps/lean_v1/TIMESTAMP_PROOF.md`](timestamps/lean_v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/lean_v1/SHA256SUMS.txt`](timestamps/lean_v1/SHA256SUMS.txt) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation
+- **`lean_v1`** — [`timestamps/lean_v1/TIMESTAMP_PROOF.md`](timestamps/lean_v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/lean_v1/SHA256SUMS.txt`](timestamps/lean_v1/SHA256SUMS.txt) (46 files: Lean 4 formalization) | RFC 3161 (DigiCert): `2026-12-29 03:34:03 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 

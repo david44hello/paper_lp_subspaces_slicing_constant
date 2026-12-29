@@ -15,12 +15,16 @@ namespace PowersSlicing.Proofs.Potential
 /-! # Properties of Admissible Functions, Potentials, Bodies, Whitening, and Applications (§1)
 
 Proves:
-1. `admissibleFn_props`: every admissible `φ` is convex, nondecreasing, has `φ(t)/t` nondecreasing on `(0,∞)`,
-   `0 < φ(t)` for `t > 0`, and `min t (t^4) ≤ φ(t) ≤ max t (t^4)`.
-2. `potential_props` & `sublevelBody_isBody`: convexity, continuity, positivity away from 0, linear growth,
+1. `admissibleFn_convex`, `admissibleFn_mono`, `admissibleFn_div_mono`, `admissibleFn_pos`,
+   `admissibleFn_min_le`, and `admissibleFn_le_max`: every admissible `φ` is convex, nondecreasing,
+   has `φ(t)/t` nondecreasing on `(0,∞)`, satisfies `0 < φ(t)` for `t > 0`, and obeys
+   `min t (t^4) ≤ φ(t) ≤ max t (t^4)`.
+2. `potential_continuous`, `potential_nonneg`, `potential_pos_of_ne_zero`, `potential_upper_growth`,
+   and `sublevelBody_isBody`: continuity, nonnegativity, positivity away from 0, upper growth, and
    `SymConvexBody (sublevelBody ρ)`.
-3. Exponential density properties: `expDensity (potential ρ)` is a finite-entropy even log-concave probability density
-   with finite second moments and positive-definite covariance.
+3. `expDensity_law` and exponential density properties: `expDensity (potential ρ)` is a
+   finite-entropy even log-concave probability density with finite second moments and
+   positive-definite covariance.
 4. `whitening_body` & `whitening_exp`: invariance of the admissible class under `GL_n(ℝ)` and whitening
    to identity covariance while preserving `isotropicConstant` and `entropy - (1/2) log det cov`.
 5. `lpSubspace_repr` & `zonoidPolar_repr`: representation of `L_p` subspace unit balls (`1 ≤ p ≤ 4`)

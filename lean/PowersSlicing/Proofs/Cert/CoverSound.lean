@@ -553,7 +553,10 @@ theorem RUpperInt_sound {P : MultiParams} (hP : MultiParamsValid P)
     le_trans (mul_nonneg (pow_nonneg (le_trans (val_pos hP.hC.hALo_pos).le hP.hC.hALo) _) (pow_nonneg hax_pos.le _)) hpre_le
   exact le_trans (mul_le_mul hpre_le hquad_le hquad_nn hpre_nn) (le_val_mulHi _ _)
 
-/-- Radial interval certificate for `3 ≤ n ≤ 6`. `sws` has `(swL, swR)` per threshold (empty for odd `n`). -/
+/-- Radial interval record `(L, R, sws)` for `3 ≤ n ≤ 6`. `dtSumCheck` pairs `sws` sequentially
+with the threshold list (padding missing entries with `(0, 0)` and ignoring trailing entries), and
+`checkDtWitness`/`dtValLo` ignore the square-root witnesses for odd `n` (so the supplied
+certificates pass one `(swL, swR)` pair per threshold for even `n` and `[]` for odd `n`). -/
 structure RadIv where
   L : Int
   R : Int

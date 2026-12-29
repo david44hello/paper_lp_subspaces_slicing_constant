@@ -67,7 +67,8 @@ private lemma integral_list_sum {α : Type*} [MeasurableSpace α] {μ : Measure 
     simp only [List.map_cons, List.sum_cons]
     rw [integral_add h1 h2, ih fun b hb => hf b (List.mem_cons_of_mem _ hb)]
 
-/-- Strict pointwise inequality on a probability space yields strict integral inequality. -/
+/-- Strict pointwise inequality between two integrable functions on a probability space yields
+strict integral inequality. -/
 private lemma integral_lt_integral_of_lt {α : Type*} [MeasurableSpace α] {μ : Measure α}
     [IsProbabilityMeasure μ] {f g : α → ℝ} (hf : Integrable f μ) (hg : Integrable g μ)
     (hlt : ∀ x, f x < g x) :

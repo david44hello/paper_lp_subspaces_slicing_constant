@@ -1,15 +1,15 @@
-# Cryptographic Timestamp Proof — Real Lp-Subspace Unit Balls — Lean 4 verification (v1)
+# Cryptographic Timestamp Proof — paper_lp_subspaces_slicing_constant (lean_v1)
 
 This document certifies the exact cryptographic SHA-256 fingerprint(s) of the artifact(s) listed below
 at the stated UTC time(s), using zero-trust, independently verifiable third-party timestamping protocols.
 Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs.
 
 ## Timestamp Status at a Glance
-- **Certified Artifact / Version:** `Real Lp-Subspace Unit Balls — Lean 4 verification (v1)`
-- **Proof Package Generated:** `2026-12-29 02:24:25 UTC`
-- **Manifest (`SHA256SUMS.txt`) SHA-256:** `b8556cbbaaadcbb944d46aa32e86c60e033af6bf192494ea0a53d2308da70f95`
-- **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-29 02:24:23 UTC** (signed by DigiCert, serial `0xE93607585D4137D6C1470D83BABC1097`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-29 02:24 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **Certified Artifact / Version:** `paper_lp_subspaces_slicing_constant (lean_v1)`
+- **Proof Package Generated:** `2026-12-29 03:34:05 UTC`
+- **Manifest (`SHA256SUMS.txt`) SHA-256:** `6b7cc5da5b13c8c156d06dea43fa984b4a64e486cc27b888eed2ea27db849cd8`
+- **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-29 03:34:03 UTC** (signed by DigiCert, serial `0xAF1AA12E3B35F0C8610BC538C66195CD`; verified locally with OpenSSL against system CA root bundle)
+- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-29 03:34 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -24,7 +24,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 | `lean/PowersSlicing/Brunn/PDEFoundation/FunctionalInequalities/PrekopaLeindler/OneDimBounded.lean` | 5,890 | `2943e46192d849525fd23f3f0549e90c8e6a59a03ee84423786df5e865368363` |
 | `lean/PowersSlicing/Brunn/PDEFoundation/FunctionalInequalities/PrekopaLeindler/OneDimNormalized.lean` | 4,260 | `0733b166afe1c5bd9d763f193985f5380f60447e8387935d9aa07ebed3e2d71e` |
 | `lean/PowersSlicing/Brunn/PDEFoundation/FunctionalInequalities/PrekopaLeindler/OneDimSets.lean` | 4,655 | `269c47aea809f37ace4549d662eb964132805e8850403b3435d48edeaebb650a` |
-| `lean/PowersSlicing/Defs.lean` | 10,836 | `d8ec362cfcefcab8ee3c4e0d26ca307e5a947936e8280b374aa6e7ee76db3010` |
+| `lean/PowersSlicing/Defs.lean` | 11,589 | `eee43cf290a6945e4e122c49a9ea514e1c5040f330aa83bb0bbd9a1f314b210d` |
 | `lean/PowersSlicing/Entropy/Affine.lean` | 13,131 | `d714651adb76aaa31e0554df71010e10be18b950774cf64619043b709f8a40ff` |
 | `lean/PowersSlicing/Entropy/Basic.lean` | 987 | `522d506703463e156dd8327fa0b7b4884f3b7a196f3904ece56cce5f8c0eb53e` |
 | `lean/PowersSlicing/Entropy/Gibbs.lean` | 11,353 | `a56b2967e1d3186b24ab1ae9d1807f9fcf7ba30179ae6f23149344ebb223c044` |
@@ -35,25 +35,25 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 | `lean/PowersSlicing/Proofs/Cert/Cert6.lean` | 112,820 | `e00c8bada038c79cec125e06eaa609707df2e1dcd1a233a21ed4e51bca265e7a` |
 | `lean/PowersSlicing/Proofs/Cert/Cert7_10.lean` | 24,554 | `02bedc02a66dd589919996751b7e682dd6fd0a6aaf7826d0c528341a77568e0c` |
 | `lean/PowersSlicing/Proofs/Cert/Constants.lean` | 30,212 | `b0d28889d984d2c988b40baba11c570a86f91a718be3aa4434418dfd1d75096c` |
-| `lean/PowersSlicing/Proofs/Cert/CoverSound.lean` | 41,440 | `88d05c059be586c7064617040377c2f9a053aa4e394b96fb65f87008cc34980f` |
-| `lean/PowersSlicing/Proofs/Cert/IntervalSound.lean` | 51,968 | `981db1549f721529f5c3121caa25a59d47fabb22ca082e9794f61780d0aa7d73` |
-| `lean/PowersSlicing/Proofs/EntropyThm.lean` | 45,663 | `aba832b324edcd0217899d9bc7a651ceba01fa7a7c651fc6a3fc7e4ba4cec5b5` |
+| `lean/PowersSlicing/Proofs/Cert/CoverSound.lean` | 41,707 | `e9efed817e3779c28cd7b2dbbb4472d8520082151380ee561098648ae990e43a` |
+| `lean/PowersSlicing/Proofs/Cert/IntervalSound.lean` | 52,054 | `525143770d2a349e5419e7fcd8216350dbac7246ef7814baa24ab8639319a778` |
+| `lean/PowersSlicing/Proofs/EntropyThm.lean` | 45,828 | `1c35ebe80377d531ea156131d87026553ea2085203e9e962be035f1d44ad5dd1` |
 | `lean/PowersSlicing/Proofs/EquatorialVar.lean` | 180,045 | `b7263b8d0794dfb705031a456ea7393dcaf4c6678ae9458f22535262cdbb4be0` |
 | `lean/PowersSlicing/Proofs/Moments.lean` | 59,061 | `018b4c62bb03bd2f0bccf35e7e95d3e0ec2213bc71de8f6d976e7dd136403a68` |
-| `lean/PowersSlicing/Proofs/ParallelSections.lean` | 223,189 | `71b17430db9c117b5e16032fd80ddaed5e4990a580b93ad0f8643c10a0b9c521` |
-| `lean/PowersSlicing/Proofs/Potential.lean` | 128,501 | `b6f150a4a83a66039e4ed7428061c811460d7e12ce62b20d2211bd70537ab564` |
-| `lean/PowersSlicing/Proofs/Scalar.lean` | 312,373 | `e42d5e4c2fb4b64b6827c48ebdbbbc53b403637f6a78ef7333b95dd8ade3c6f0` |
-| `lean/PowersSlicing/Proofs/SmallDim11_12.lean` | 17,908 | `1b399d76c813c07aa35444fb9ffbf5f4350c610d93074c451f28a31bdb8ae415` |
-| `lean/PowersSlicing/Proofs/SmallDim3_10.lean` | 61,495 | `8343b11bd091dbb7f07faa749617b6f7918624f6c5ab2cb4c0de6cb62672e6e8` |
+| `lean/PowersSlicing/Proofs/ParallelSections.lean` | 223,327 | `6aa43e263b6843a1572d6d0086f37b45e838fc10d3b820b5c93b969b91499957` |
+| `lean/PowersSlicing/Proofs/Potential.lean` | 128,756 | `7a7e17ab862161529c2059620c31ffc839ec7aafb2465842dccd8f40b43bfd3d` |
+| `lean/PowersSlicing/Proofs/Scalar.lean` | 312,714 | `15413038e0f138e10d7148d7c9fdaa2be9c4ae938f7a46a62add9b90c35fef5a` |
+| `lean/PowersSlicing/Proofs/SmallDim11_12.lean` | 17,930 | `bced10f09e0cffc8f5085966453903b42dc161c78da5860a302d98998fa7d0c2` |
+| `lean/PowersSlicing/Proofs/SmallDim3_10.lean` | 61,528 | `fae46d9b07be7ebeeec55d3880c9630e39833a10b39dc405e7b3251b2a9f18a4` |
 | `lean/PowersSlicing/Proofs/Spherical.lean` | 175,395 | `e4d8dc0ba7484a472e9d47cc8df1e68624884a2992a1378d50eb0f6da9643403` |
 | `lean/PowersSlicing/Witness.lean` | 19,822 | `c91ad5893950399f76fc1a9e18922c049805b26082f58982099621e030f8f886` |
 | `lean/PowersSlicing.lean` | 349 | `81a2b03c84c0843d13309b696ad1afb6a59edbafc778c45df85c481ebf9ba7f6` |
 | `lean/PrintAxioms.lean` | 479 | `ce0f694171ec40ead9d34606612cda2af1df5c619a7c4e1ca93a88e2899198ca` |
-| `lean/README.md` | 5,618 | `0f91cfef3ed799668fd36255fe1d1fb0630546560729f24576a00cf9b9a9d4a3` |
-| `lean/RegistryChallenge.lean` | 8,983 | `ad1842f3aee6e115d59c80fe4b320ee3fb7031831035b32385308e96a0679e4a` |
+| `lean/README.md` | 5,819 | `4075a1433d58de32300db3ac0aedd28a9f7905104afbbb8a79c980062eae2118` |
+| `lean/RegistryChallenge.lean` | 9,452 | `a2edac4eb30cc44cbbca79adff5215f05289d47489c381beda362a95ac1f02ab` |
 | `lean/RegistrySolution.lean` | 87 | `1a5fc789a4ce2cbc431b253f2fa29608d34e76b7815e81eef98cfd64faaa2311` |
 | `lean/THIRD_PARTY.md` | 482 | `ebe3dfe5d2800676d5cad5cd892a511eb336b97496b94be3d66731b53e307c8c` |
-| `lean/WHAT_TO_READ.md` | 6,383 | `621da35b60650aa0f6290d765a38b76cd4396b46e4c9014d242278f8cd893061` |
+| `lean/WHAT_TO_READ.md` | 6,760 | `f51531e3b7a05de546bb3f030c4f8a2cb9867c1fda3ffba8c9383bf2a96eaa28` |
 | `lean/comparator.json` | 397 | `d57e3dd2969f5cc9d1eefbb8f17bc2aafa09c327838c581971d897a43d8dc3d6` |
 | `lean/lake-manifest.json` | 3,132 | `c0b1f10a9be4027dddb925fde0ad2b45e0311420820df7b9c55abb7110be42c5` |
 | `lean/lakefile.toml` | 438 | `4aeae8c061784b7182ef80447265cd22516e9ba7a3f47b79eb8977e300828ccd` |
@@ -62,8 +62,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 | `lean/scripts/check.sh` | 1,157 | `c83a93cf3608850199c514952a35f651007057f93c8768803b399597aa58ee50` |
 
 ## Cryptographic Proof Files in This Folder
-- **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `b8556cbbaaadcbb944d46aa32e86c60e033af6bf192494ea0a53d2308da70f95`) at **`2026-12-29 02:24:23 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `b8556cbbaaadcbb944d46aa32e86c60e033af6bf192494ea0a53d2308da70f95`) — **Pending Bitcoin confirmation — submitted 2026-12-29 02:24 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `6b7cc5da5b13c8c156d06dea43fa984b4a64e486cc27b888eed2ea27db849cd8`) at **`2026-12-29 03:34:03 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `6b7cc5da5b13c8c156d06dea43fa984b4a64e486cc27b888eed2ea27db849cd8`) — **Pending Bitcoin confirmation — submitted 2026-12-29 03:34 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
 
 ## How Anyone Can Independently Verify This Proof
 
