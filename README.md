@@ -14,11 +14,23 @@ For every real $n$-dimensional subspace of $`L_p`$ with $1\le p\le 4$ and $n\ge 
 
 - `paper/lp_subspaces_slicing_constant_v1.pdf`: the paper (v1, 11 pages).
 - `paper/lp_subspaces_slicing_constant_v1.tex`: its LaTeX source.
+- `lean/`: Lean 4 formalization of all main theorems (see [`lean/README.md`](lean/README.md)).
 - `SHA256SUMS`: checksums of the files.
+
+## Lean 4 Verification
+
+Lean 4 source: https://github.com/david44hello/paper_lp_subspaces_slicing_constant/tree/main/lean
+
+All main theorems of version 1 (`thm_1_1_body`, `cor_1_1_lp_subspace`, `cor_1_1_zonoid_polar`, `thm_1_2_law`, plus supporting Lemma 2.1, Proposition 3.1, and Proposition 4.1) are proved in Lean 4 using only Lean's three standard axioms, with no external results assumed. Lean 4 and nanoda checked the proofs. `lake comparator` matched all 4 compared headline declarations to their Lean statements. See [the proof guide](lean/README.md) for the exact statements and verification commands.
+
+Theorem numbers as in version 1 of the paper.
+
+Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_lp_subspaces_slicing_constant/
 
 ## License
 
-- The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+- The paper (`paper/`) and our Lean 4 formalization (`lean/`): Copyright (C) Dave Goel 2026–now. All rights reserved. See [`LICENSE`](LICENSE).
+- Third-party files under `lean/PowersSlicing/Brunn/` retain their upstream terms; see [`NOTICE`](NOTICE), [`licenses/Apache-2.0.txt`](licenses/Apache-2.0.txt), and [`lean/THIRD_PARTY.md`](lean/THIRD_PARTY.md).
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
@@ -26,6 +38,7 @@ For every real $n$-dimensional subspace of $`L_p`$ with $1\le p\le 4$ and $n\ge 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
 - **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-27 12:51:08 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981837** (`2026-12-27 13:04:59 UTC`)
+- **`lean_v1`** — [`timestamps/lean_v1/TIMESTAMP_PROOF.md`](timestamps/lean_v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/lean_v1/SHA256SUMS.txt`](timestamps/lean_v1/SHA256SUMS.txt) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 

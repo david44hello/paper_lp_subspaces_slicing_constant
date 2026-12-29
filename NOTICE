@@ -1,0 +1,15 @@
+Third-Party Notices
+
+The following files are adapted from EllipticRegularityLean by Mathias Schaeffner
+(https://github.com/mathschaeffner/EllipticRegularityLean/blob/1e29da02bcc6e3c2359a5b8e0559e76d02ec4002)
+under the Apache License, Version 2.0 (full text in licenses/Apache-2.0.txt and
+lean/licenses/LICENSE.elliptic). Modifications: selected declarations and revised
+imports for Lean 4.37.1 and PowersSlicing.Brunn:
+- lean/PowersSlicing/Brunn/PDEFoundation/Ambient/Basic.lean
+- lean/PowersSlicing/Brunn/PDEFoundation/FunctionalInequalities/BrunnMinkowski/Core.lean
+- lean/PowersSlicing/Brunn/PDEFoundation/FunctionalInequalities/PrekopaLeindler/Induction.lean
+- lean/PowersSlicing/Brunn/PDEFoundation/FunctionalInequalities/PrekopaLeindler/LayerCake.lean
+- lean/PowersSlicing/Brunn/PDEFoundation/FunctionalInequalities/PrekopaLeindler/OneDim.lean
+- lean/PowersSlicing/Brunn/PDEFoundation/FunctionalInequalities/PrekopaLeindler/OneDimBounded.lean
+- lean/PowersSlicing/Brunn/PDEFoundation/FunctionalInequalities/PrekopaLeindler/OneDimNormalized.lean
+- lean/PowersSlicing/Brunn/PDEFoundation/FunctionalInequalities/PrekopaLeindler/OneDimSets.lean
